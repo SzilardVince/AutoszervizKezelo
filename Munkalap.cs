@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-
-namespace AutoszervizKezelo
+﻿namespace AutoszervizKezelo
 {
     public class Munkalap
     {
@@ -32,7 +27,7 @@ namespace AutoszervizKezelo
             {
                 if (Kategoria == "MOTOR")
                 {
-                    osszeg += 15000;
+                    osszeg = AlkatreszAr + (15000 * Munkaora);
                 }
                 else
                 {
@@ -44,9 +39,9 @@ namespace AutoszervizKezelo
             return osszeg;
        
         }
-        override public string ToString()
+        public override string ToString()
         {
-            return $"{UgyfelNev} ({Kategoria}): {Munkaora} óra, alkatrész: {AlkatreszAr} Ft [{(Garancialis ? "Garanciális" : "Nem garanciális")}] - Fizetendő: {FizetendoOsszeg()} Ft";
+            return $"{UgyfelNev} ({Kategoria}): {Munkaora} óra, alkatrész: {AlkatreszAr} Ft [{(Garancialis ? "Garanciális" : "Fizetős")}] - Fizetendő: {FizetendoOsszeg()} Ft";
         }
     }
 }
